@@ -189,37 +189,6 @@ main {
   max-width: none;
 }
 
-/* Overlapping (page 4) */
-.photo-row.page4 {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 0;
-  padding: 0;
-}
-
-.photo-row.page4 .side-photo {
-  grid-row: 1;
-  width: 100%;
-  height: 30svh;               /* same height for both, raise to make both bigger */
-  max-height: none;
-  max-width: none;
-  object-fit: contain;
-  object-position: bottom;
-  align-self: end;
-}
-
-.photo-row.page4 .side-photo:first-child {
-  grid-column: 1 / 8;
-  object-position: left bottom;
-  position: relative;
-  z-index: 1;
-}
-
-.photo-row.page4 .side-photo:last-child {
-  grid-column: 5 / 11;
-  object-position: right bottom;
-}
-
 /* ---------- Two-message pages (3, 4, and onward) ---------- */
 
 .duo .banner {
@@ -247,4 +216,30 @@ main {
 
 .duo .side-photo {
   max-height: 28dvh;
+}
+
+/* ---------- Page 4: same height, tops lined up ---------- */
+
+.photo-row.page4 {
+  position: relative;
+  height: 30svh;                     /* photo height, raise to make both bigger */
+  padding: 0;
+}
+
+.photo-row.page4 .side-photo {
+  position: absolute;
+  bottom: 0;
+  height: 100%;                      /* both fill the same height */
+  width: auto;                       /* width follows each photo's shape */
+  max-width: none;
+  max-height: none;
+}
+
+.photo-row.page4 .side-photo:first-child {
+  left: 0;                           /* 4.1 bottom left */
+  z-index: 1;                        /* in front where they overlap */
+}
+
+.photo-row.page4 .side-photo:last-child {
+  right: 0;                          /* 4.2 bottom right */
 }
