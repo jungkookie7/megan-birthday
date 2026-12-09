@@ -200,22 +200,24 @@ main {
 .photo-row.page4 .side-photo {
   grid-row: 1;
   width: 100%;
+  height: 30svh;               /* same height for both, raise to make both bigger */
+  max-height: none;
   max-width: none;
+  object-fit: contain;
+  object-position: bottom;
   align-self: end;
 }
 
 .photo-row.page4 .side-photo:first-child {
-  grid-column: 1 / 8;                /* 70% of the screen */
-  max-height: 30svh;
-  transform: scale(1.05);            /* 5% bigger */
-  transform-origin: bottom left;
+  grid-column: 1 / 8;
+  object-position: left bottom;
   position: relative;
   z-index: 1;
-  object-position: left bottom;      /* pinned to the left edge */
 }
 
 .photo-row.page4 .side-photo:last-child {
   grid-column: 5 / 11;
+  object-position: right bottom;
 }
 
 /* ---------- Two-message pages (3, 4, and onward) ---------- */
