@@ -206,7 +206,7 @@ main {
 
 .photo-row.page4 .side-photo:first-child {
   grid-column: 1 / 8;                /* 70% of the screen */
-  max-height: 34dvh;
+  max-height: 30svh;
   transform: scale(1.05);            /* 5% bigger */
   transform-origin: bottom left;
   position: relative;
