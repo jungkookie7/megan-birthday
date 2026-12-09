@@ -171,3 +171,75 @@
     display: block;
     margin: 16px auto 0;  /* centers it, with a little space at the top */
   }
+
+/* Page 4 only: bigger, overlapping photos */
+.photo-row.page4 {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);   /* splits the width into 10 slices */
+    gap: 0;
+    padding: 0;
+  }
+  
+  .photo-row.page4 .side-photo {
+    grid-row: 1;            /* both photos on the same row */
+    width: 100%;
+    max-width: none;
+    align-self: end;        /* bottoms line up */
+  }
+  
+  .photo-row.page4 .side-photo:first-child {
+    grid-column: 1 / 8;     /* left photo: slices 1–7 (70% of the width) */
+  }
+  
+  .photo-row.page4 .side-photo:last-child {
+    grid-column: 4 / 11;    /* right photo: slices 4–10 (70% of the width) */
+  }
+
+  .banner {
+    margin-top: 0;
+    width: 100%;
+    max-width: none;     /* full width, edge to edge */
+  }
+
+
+
+  /* ---------- Fit each section to one iPhone screen ---------- */
+
+.page {
+    height: 100dvh;                 /* exactly one screen tall */
+    min-height: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top);        /* clears the Dynamic Island */
+    padding-bottom: env(safe-area-inset-bottom);  /* clears the home bar */
+  }
+  
+  /* Page 1 */
+  .cake {
+    max-height: 22dvh;
+    width: auto;
+  }
+  
+  .photo {
+    max-height: 50dvh;
+    width: auto;
+    max-width: 100%;
+  }
+  
+  /* Hearts */
+  .heart {
+    width: clamp(100px, 35vw, 180px);
+  }
+  
+  /* Messages shrink a little on smaller screens */
+  .page p {
+    font-size: clamp(1rem, 4.2vw, 1.3rem);
+    margin: 0.4em 0;
+  }
+  
+  /* Side-by-side photos on pages 2, 3 and 4 */
+  .side-photo {
+    max-height: 38dvh;
+    object-fit: contain;
+    object-position: bottom;
+  }
