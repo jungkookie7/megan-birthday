@@ -189,7 +189,7 @@ main {
   max-width: none;
 }
 
-/* ---------- Two-message pages (3, 4, and onward) ---------- */
+/* ---------- Two-message pages (3 and onward) ---------- */
 
 .duo .banner {
   height: 12dvh;
@@ -218,7 +218,17 @@ main {
   max-height: 28dvh;
 }
 
-/* ---------- Page 4: same height, tops lined up ---------- */
+/* Full banner: whole image, edge to edge, no trimming */
+.duo .banner.full {
+  width: 100%;
+  height: 18svh;       /* lower = shorter banner */
+  max-height: none;
+  object-fit: fill;
+  width: calc(100% + 12px);   /* replaces width: 100% */
+  margin: 0 -6px;             /* pushes 6px past each side */
+}
+
+/* ---------- Same-height photos, tops lined up (pages 4 and 5) ---------- */
 
 .photo-row.page4 {
   position: relative;
@@ -236,10 +246,15 @@ main {
 }
 
 .photo-row.page4 .side-photo:first-child {
-  left: 0;                           /* 4.1 bottom left */
+  left: 0;                           /* left photo, bottom-left corner */
   z-index: 1;                        /* in front where they overlap */
 }
 
 .photo-row.page4 .side-photo:last-child {
-  right: 0;                          /* 4.2 bottom right */
+  right: 0;                          /* right photo, bottom-right corner */
+}
+
+/* Smaller photos, for pages with a tall banner */
+.small-photos .photo-row.page4 {
+  height: 22svh;                     /* lower to shrink more */
 }
