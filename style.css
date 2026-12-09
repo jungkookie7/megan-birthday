@@ -242,3 +242,65 @@ main {
 .duo .side-photo {
   max-height: 28dvh;
 }
+
+/* ---------- Smaller iPhones (Pro, non-Max models) ---------- */
+@media (max-height: 820px) {
+  h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .photo {
+    max-height: 42dvh;
+  }
+
+  .cake {
+    max-height: 18dvh;
+  }
+
+  .heart {
+    width: clamp(70px, 26vw, 130px);
+  }
+
+  .top-photo {
+    max-height: 16dvh;
+  }
+
+  .page p {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .page p.greeting {
+    font-size: 1.4rem;
+  }
+
+  .page p.signature {
+    font-size: 1.25rem;
+  }
+
+  .side-photo {
+    max-height: 28dvh;
+  }
+
+  /* two-message pages */
+  .duo .banner {
+    height: 9dvh;
+  }
+
+  .duo p {
+    font-size: 0.85rem;
+    line-height: 1.3;
+  }
+
+  .duo p.greeting {
+    font-size: 1.15rem;
+  }
+
+  .duo p.signature {
+    font-size: 1rem;
+  }
+
+  .duo .side-photo {
+    max-height: 22dvh;
+  }
+}
