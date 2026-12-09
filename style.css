@@ -1,0 +1,173 @@
+  /* ---------- Page setup ---------- */
+  
+  html {
+    scroll-snap-type: y mandatory;   /* snaps neatly from one section to the next */
+  }
+  
+  body {
+    margin: 0;
+    background-image: url("images/background.jpg");
+    background-size: 736px auto;     /* real size, no stretching */
+    background-repeat: repeat;       /* tiles across the screen */
+    color: white;
+    font-family: "Kaushan Script", cursive;  }
+  
+  .page {
+    min-height: 100dvh;              /* each section fills the iPhone screen */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;                      /* above the confetti */
+    scroll-snap-align: start;
+  }
+  
+  /* ---------- Confetti ---------- */
+  
+  .confetti {
+    position: fixed;
+    top: -20px;
+    border-radius: 2px;
+    pointer-events: none;            /* clicks pass through */
+    z-index: 0;
+    animation: fall linear infinite;
+  }
+  
+  @keyframes fall {
+    to {
+      transform: translate(var(--drift), 110vh) rotate(720deg);
+    }
+  }
+  
+  /* ---------- Page 1 ---------- */
+  
+  header {
+    text-align: center;
+    padding-top: 24px;
+  }
+  
+  h1 {
+    font-family: "Nefelibata Script", "Dancing Script", cursive;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 9vw, 5rem);   /* scales down on iPhone */
+    margin: 0 0 12px;
+    color: #2d3a2e;
+    -webkit-text-stroke: 1.5px #2d3a2e;    /* thicker letters */
+    paint-order: stroke fill;
+    text-shadow: 0 3px 0 rgba(255, 255, 255, 0.8);
+  }
+  
+  .cake-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+  }
+  
+  .cake {
+    width: 100%;
+    max-width: 260px;                /* make it bigger or smaller here */
+    height: auto;
+  }
+  
+  main {
+    margin-top: auto;                /* pushes the photo to the bottom */
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+  }
+  
+  .photo {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    display: block;
+  }
+  
+  /* ---------- Page 2: hearts ---------- */
+  
+  .heart-row {
+    display: flex;
+    justify-content: space-between;  /* one far left, one far right */
+    padding: 16px 0 0;
+    margin: 0 -20px;                 /* raise to push the hearts farther out */
+  }
+  
+  .heart {
+    width: 180px;                    /* change to resize both */
+    height: auto;
+  }
+  
+  .heart-row img:last-child {
+    transform: scaleX(-1);           /* flips the right heart */
+  }
+  
+  /* ---------- Messages ---------- */
+  
+  .page p {
+    text-align: center;
+    padding: 0 24px;
+    color: black;
+    font-family: "Dancing Script", cursive;
+    font-size: 1.3rem;
+    line-height: 1.5;
+  }
+  
+  .page p.greeting {
+    text-align: left;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+  
+  .page p.signature {
+    text-align: right;
+    padding-right: 25%;              /* raise to move it toward the middle */
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-top: 0;
+  }
+  
+  /* ---------- Photo rows (pages 2 and 3) ---------- */
+  
+  .photo-row {
+    margin-top: auto;                /* pushes the row to the bottom */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;           /* lines up the bottoms of both photos */
+    gap: 12px;
+    padding: 0 12px;
+  }
+  
+  .side-photo {
+    width: 48%;
+    max-width: 300px;
+    height: auto;
+    display: block;
+  }
+  
+  /* Page 3 only: bigger, overlapping photos */
+  .photo-row.big {
+    gap: 0;
+    padding: 0;
+  }
+  
+  .photo-row.big .side-photo {
+    flex: none;
+    width: 58%;
+    max-width: none;
+  }
+  
+  .photo-row.big img:first-child {
+    margin-right: -20%;
+  }
+
+  .message {
+    margin-top: 100px;   /* raise to move the whole message lower */
+  }
+
+  .banner {
+    width: 100%;          /* stretches edge to edge */
+    max-width: 600px;     /* keeps it from getting huge on a laptop */
+    height: auto;
+    display: block;
+    margin: 16px auto 0;  /* centers it, with a little space at the top */
+  }
