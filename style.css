@@ -1,11 +1,9 @@
 /* ---------- Page setup ---------- */
 
-html {
-  scroll-snap-type: y mandatory;     /* snaps from one section to the next */
-}
-
 body {
   margin: 0;
+  height: 100dvh;
+  overflow: hidden;                  /* the page itself never scrolls */
   background-image: url("images/background.jpg");
   background-size: 736px auto;       /* real size, no stretching */
   background-repeat: repeat;         /* tiles across the screen */
@@ -13,17 +11,24 @@ body {
   font-family: system-ui, sans-serif;
 }
 
+/* One-screen scrolling box that holds all the pages */
+.scroller {
+  height: 100svh;                    /* the visible screen, above Safari's toolbar */
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  position: relative;
+  z-index: 1;                        /* above the confetti */
+}
+
 .page {
-  height: 100dvh;                    /* exactly one iPhone screen */
+  height: 100svh;                    /* exactly one screen */
   overflow: hidden;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   position: relative;
-  z-index: 1;                        /* above the confetti */
   scroll-snap-align: start;
-  padding-top: env(safe-area-inset-top);        /* clears the Dynamic Island */
-  padding-bottom: env(safe-area-inset-bottom);  /* clears the home bar */
+  scroll-snap-stop: always;          /* one swipe = one page */
 }
 
 /* ---------- Confetti ---------- */
@@ -200,18 +205,17 @@ main {
 }
 
 .photo-row.page4 .side-photo:first-child {
-  grid-column: 1 / 8;               /* its width: 70% of the screen */
+  grid-column: 1 / 8;                /* 70% of the screen */
   max-height: 34dvh;
-  transform: translateX(-65px) scale(1.1); 
+  transform: scale(1.05);            /* 5% bigger */
   transform-origin: bottom left;
   position: relative;
   z-index: 1;
-  object-position: left bottom;
+  object-position: left bottom;      /* pinned to the left edge */
 }
 
-
 .photo-row.page4 .side-photo:last-child {
-  grid-column: 5 / 11;    /* was 4 / 11 */
+  grid-column: 5 / 11;
 }
 
 /* ---------- Two-message pages (3, 4, and onward) ---------- */
@@ -241,66 +245,4 @@ main {
 
 .duo .side-photo {
   max-height: 28dvh;
-}
-
-/* ---------- Smaller iPhones (Pro, non-Max models) ---------- */
-@media (max-height: 820px) {
-  h1 {
-    font-size: clamp(2rem, 8vw, 3rem);
-  }
-
-  .photo {
-    max-height: 42dvh;
-  }
-
-  .cake {
-    max-height: 18dvh;
-  }
-
-  .heart {
-    width: clamp(70px, 26vw, 130px);
-  }
-
-  .top-photo {
-    max-height: 16dvh;
-  }
-
-  .page p {
-    font-size: 0.95rem;
-    line-height: 1.35;
-  }
-
-  .page p.greeting {
-    font-size: 1.4rem;
-  }
-
-  .page p.signature {
-    font-size: 1.25rem;
-  }
-
-  .side-photo {
-    max-height: 28dvh;
-  }
-
-  /* two-message pages */
-  .duo .banner {
-    height: 9dvh;
-  }
-
-  .duo p {
-    font-size: 0.85rem;
-    line-height: 1.3;
-  }
-
-  .duo p.greeting {
-    font-size: 1.15rem;
-  }
-
-  .duo p.signature {
-    font-size: 1rem;
-  }
-
-  .duo .side-photo {
-    max-height: 22dvh;
-  }
 }
