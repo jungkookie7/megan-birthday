@@ -4,8 +4,10 @@ body {
   margin: 0;
   height: 100dvh;
   overflow: hidden;                  /* the page itself never scrolls */
-  background-image: url("images/background.jpg");
-  background-size: 736px auto;       /* real size, no stretching */
+  background-image:
+  linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),   /* white wash */
+  url("images/background.jpg");
+background-size: auto, 736px auto;
   background-repeat: repeat;         /* tiles across the screen */
   color: white;
   font-family: system-ui, sans-serif;
@@ -426,5 +428,194 @@ h1, .cake, .photo {
   .duo .side-photo {
     opacity: 1;
     animation: none !important;
+  }
+}
+
+/* ---------- Easier-to-read message text (pages 2 and up) ---------- */
+.small-text p:not(.greeting):not(.signature),
+.duo p:not(.greeting):not(.signature) {
+  font-family: "Patrick Hand", cursive;
+  letter-spacing: 0.01em;
+}
+
+/* Page 3: slightly bigger text */
+.page3 p {
+  font-size: clamp(0.72rem, 2.9vw, 0.9rem);   /* other pages: 0.82rem max */
+}
+
+.page3 p.greeting {
+  font-size: 1.05rem;                          /* other pages: 0.95rem */
+}
+
+.page3 p.signature {
+  font-size: 0.95rem;                          /* other pages: 0.85rem */
+}
+/* ---------- Tap to open cover ---------- */
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+    url("images/background.jpg");
+  background-size: auto, 736px auto;
+  cursor: pointer;
+  transition: opacity 0.9s ease;
+}
+
+#cover.opened {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover-text {
+  font-family: "Kaushan Script", cursive;
+  font-size: 2.4rem;
+  color: #2d3a2e;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.8);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+
+/* ---------- Mute button ---------- */
+#mute {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 60;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Page dots ---------- */
+.page-dots {
+  position: fixed;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(45, 58, 46, 0.3);
+  transition: transform 0.3s, background 0.3s;
+}
+
+.dot.active {
+  background: #2d3a2e;
+  transform: scale(1.4);
+}
+
+/* ---------- Swipe up hint (Page 1) ---------- */
+.swipe-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 2;
+  text-align: center;
+  font-size: 2.4rem;                              /* was 1.6rem */
+  line-height: 1;
+  color: white;                                   /* was dark green */
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);     /* dark glow so it stands out */
+  opacity: 0;
+}
+
+.swipe-hint span {
+  display: block;
+  font-family: "Kaushan Script", cursive;
+  font-size: 1.3rem;                              /* was 0.9rem */
+}
+
+.visible .swipe-hint {
+  animation:
+    fadeIn 0.8s ease-out 3s both,
+    bounce 1.6s ease-in-out 3.8s infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* ---------- Blow out the candles ---------- */
+.cake {
+  cursor: pointer;
+}
+
+.cake-wrap {
+  position: relative;
+}
+
+.cake-wrap.blown {
+  animation: wiggle 0.6s ease-in-out;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-6deg); }
+  75%      { transform: rotate(6deg); }
+}
+
+.wish {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: "Kaushan Script", cursive;
+  font-size: 1.3rem;
+  color: #2d3a2e;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+  animation: fadeUp 0.8s ease-out both;
+}
+
+.burst-piece {
+  position: fixed;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  z-index: 70;
+  pointer-events: none;
+  animation: burstOut 1.2s ease-out forwards;
+}
+
+@keyframes burstOut {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-text,
+  .visible .swipe-hint {
+    animation: none;
+    opacity: 1;
   }
 }

@@ -4,10 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Happy Birthday Megan!</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Kaushan+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15">
+    <!-- Tab icon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+
+    <!-- Link preview when the URL is texted -->
+    <meta property="og:title" content="Happy 22nd Birthday Megan!! 🎂">
+    <meta property="og:description" content="A little something I made for you 💚">
+    <meta property="og:image" content="https://jungkookie7.github.io/megan-birthday/images/megan1.png">
+    
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Kaushan+Script&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
+  <div id="cover">
+    <p class="cover-text">Tap to open 🎁</p>
+  </div>
+
+  <audio id="music" src="song.mp3" loop></audio>
+  <button id="mute" hidden aria-label="Mute music">🔊</button>
+
   <div class="scroller">
 
     <section class="page"> <!-- Page 1: Main page -->
@@ -22,6 +37,8 @@
       <main>
         <img src="images/megan1.png" alt="Megan" class="photo">
       </main>
+
+      <div class="swipe-hint">⌃<span>swipe up</span></div>
     </section>
 
     <section class="page small-text"> <!-- Page 2: Jacob -->
@@ -41,9 +58,8 @@
       </div>
     </section>
 
-    <section class="page duo"> <!-- Page 3: Jody and Nish -->
+    <section class="page duo page3"> <!-- Page 3: Jody and Nish -->
       <img src="images/onedbanner.webp" alt="" class="banner">
-
       <div class="message">
         <p class="greeting">HIII MEGATRON</p>
         <p>Happy 22nd birthday I hope you have the best day ever!!! I miss you so much it’s unreal i get so sad when i remember you’re not here anymore, whether it’s when i wanna grab some food or just chill and chat and talk about everything. I hope we can see each other again soon (May at the very latest!!!) because i miss you so bad! you’re the best big i could ever ask for and you really were one of the biggest, most impactful people I’ve met in college and i’ll cherish our friendship forever. thank you for making me feel comfortable to be myself to the fullest degree and for always being there whenever i needed to vent or talk about some new movie or show! i promise i’ll try to watch bridgerton soon LOL. you’re genuinely like a big sis/mama to me i look up to you so much. i’m glad we got paired up for ace buddies &lt;3 i hope you’re thriving every day and have the best day ever, do an extra shot or an ice in my honor, HAPPY BIRTHDAY!!!</p>
@@ -73,7 +89,7 @@
 
       <div class="message">
         <p class="greeting">happy birthday my twinnem !!</p>
-        <p>thank you for letting me grow 🆙 with you every year. i wish i could be there to celebrate with you but its okay bc we gonna be turnt this summer. i love you and i miss you and you better take 23 shots or you hate me and you want me to die</p>
+        <p>thank you for letting me grow 🆙 with you every year. i wish i could be there to celebrate with you but its okay bc we gonna be turnt this summer. i love you and i miss you and you better take 22 shots or you hate me and you want me to die</p>
         <p class="signature">From <br> Bianca T.</p>
       </div>
 
@@ -189,6 +205,6 @@
 
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
