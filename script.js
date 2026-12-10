@@ -84,7 +84,7 @@ cake.addEventListener("click", () => {
 
   const wish = document.createElement("div");
   wish.className = "wish";
-  wish.textContent = "Make a wish! 💨✨";
+  wish.textContent = "Make a wish! ⁶🤷⁷";
   cakeWrap.appendChild(wish);
 
   const box = cake.getBoundingClientRect();
