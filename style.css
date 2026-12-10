@@ -619,3 +619,34 @@ h1, .cake, .photo {
     opacity: 1;
   }
 }
+
+/* ---------- "blow me ;)" tag on the cake ---------- */
+.cake-tag {
+  position: absolute;
+  top: 6px;
+  right: 10%;                              /* move left/right by changing this */
+  transform: rotate(12deg);                /* the tilt */
+  font-family: "Kaushan Script", cursive;
+  font-size: 1.1rem;
+  color: #2d3a2e;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 4px 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  pointer-events: none;                    /* taps go through to the cake */
+  opacity: 0;
+}
+
+.visible .cake-tag {
+  animation: tagIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 2s both;   /* pops in after the cake */
+}
+
+@keyframes tagIn {
+  from { opacity: 0; transform: rotate(12deg) scale(0.5); }
+  to   { opacity: 1; transform: rotate(12deg) scale(1); }
+}
+
+/* hides the tag once she taps the cake */
+.cake-wrap.blown .cake-tag {
+  display: none;
+}
