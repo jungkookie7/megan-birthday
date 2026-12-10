@@ -444,11 +444,11 @@ h1, .cake, .photo {
 }
 
 .page3 p.greeting {
-  font-size: 1.05rem;                          /* other pages: 0.95rem */
+  font-size: 0.9rem;                          /* other pages: 0.95rem */
 }
 
 .page3 p.signature {
-  font-size: 0.95rem;                          /* other pages: 0.85rem */
+  font-size: 0.8rem;                          /* other pages: 0.85rem */
 }
 /* ---------- Tap to open cover ---------- */
 #cover {
