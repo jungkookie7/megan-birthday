@@ -650,3 +650,92 @@ h1, .cake, .photo {
 .cake-wrap.blown .cake-tag {
   display: none;
 }
+
+/* ---------- Final page: collage ---------- */
+.final {
+  justify-content: space-evenly;
+  padding: 12px 6px;
+}
+
+.collage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 2px;
+}
+
+.collage img {
+  width: 23%;                          /* 4 per row */
+  height: 15svh;                       /* raise for bigger photos */
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+  transform: rotate(var(--r));
+  opacity: 0;
+}
+
+/* scrapbook tilts */
+.collage img:nth-child(4n+1) { --r: -6deg; }
+.collage img:nth-child(4n+2) { --r: 4deg; }
+.collage img:nth-child(4n+3) { --r: -3deg; }
+.collage img:nth-child(4n+4) { --r: 6deg; }
+
+/* one-by-one timing */
+.collage img:nth-child(1) { --i: 0; }
+.collage img:nth-child(2) { --i: 1; }
+.collage img:nth-child(3) { --i: 2; }
+.collage img:nth-child(4) { --i: 3; }
+.collage img:nth-child(5) { --i: 4; }
+.collage img:nth-child(6) { --i: 5; }
+.collage img:nth-child(7) { --i: 6; }
+.collage.bottom { --offset: 1s; }      /* bottom row starts after the top */
+
+.final.visible .collage img {
+  animation: collagePop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1)
+             calc(var(--offset, 0s) + var(--i) * 0.12s) both;
+}
+
+@keyframes collagePop {
+  from { opacity: 0; transform: rotate(calc(var(--r) - 20deg)) scale(0.3); }
+  to   { opacity: 1; transform: rotate(var(--r)) scale(1); }
+}
+
+/* middle message */
+.final-text {
+  text-align: center;
+}
+
+.final-text h2 {
+  font-family: "Kaushan Script", cursive;
+  font-size: clamp(2.4rem, 11vw, 4rem);
+  margin: 0;
+  color: #2d3a2e;
+  -webkit-text-stroke: 1.5px #2d3a2e;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.8);
+  opacity: 0;
+}
+
+.page .final-text p {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  opacity: 0;
+}
+
+.final.visible .final-text h2 {
+  animation: zoomIn 1s ease-out 0.3s both;
+}
+
+.final.visible .final-text p {
+  animation: fadeUp 1s ease-out 2.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collage img,
+  .final-text h2,
+  .page .final-text p {
+    opacity: 1;
+    animation: none !important;
+  }
+}
