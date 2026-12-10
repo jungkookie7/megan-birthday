@@ -440,7 +440,7 @@ h1, .cake, .photo {
 
 /* Page 3: slightly bigger text */
 .page3 p {
-  font-size: clamp(0.72rem, 2.9vw, 0.9rem);   /* other pages: 0.82rem max */
+  font-size: clamp(0.68rem, 2.75vw, 0.85rem);   /* other pages: 0.82rem max */
 }
 
 .page3 p.greeting {
