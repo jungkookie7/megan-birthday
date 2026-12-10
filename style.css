@@ -211,17 +211,17 @@ main {
 }
 
 .duo p {
-  font-size: clamp(0.72rem, 2.9vw, 0.9rem);
+  font-size: clamp(0.65rem, 2.6vw, 0.82rem);   /* was clamp(0.72rem, 2.9vw, 0.9rem) */
   line-height: 1.3;
   margin: 0.2em 0;
 }
 
 .duo p.greeting {
-  font-size: 1.05rem;
+  font-size: 0.95rem;                           /* was 1.05rem */
 }
 
 .duo p.signature {
-  font-size: 0.95rem;
+  font-size: 0.85rem;                           /* was 0.95rem */
 }
 
 .duo .side-photo {
@@ -247,7 +247,7 @@ main {
 .duo .banner,
 .duo .banner.full,
 .duo .banner.wide {
-  height: 125px;
+  height: 115px;
 }
 
 /* ---------- Same-height photos, tops lined up (pages 4 and up) ---------- */
