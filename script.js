@@ -13,3 +13,12 @@ for (let i = 0; i < count; i++) {
   piece.style.setProperty("--drift", (Math.random() * 200 - 100) + "px");
   document.body.appendChild(piece);
 }
+
+// Starts a page's effects when you swipe to it, and resets them when you leave
+const pageObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    entry.target.classList.toggle("visible", entry.intersectionRatio >= 0.6);
+  });
+}, { root: document.querySelector(".scroller"), threshold: [0, 0.6] });
+
+document.querySelectorAll(".page").forEach((page) => pageObserver.observe(page));
