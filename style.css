@@ -653,7 +653,8 @@ h1, .cake, .photo {
 
 /* ---------- Final page: collage ---------- */
 .final {
-  --photo-h: 14svh;                    /* base photo size: lower as you add more photos */
+  justify-content: space-evenly;
+  padding: 40px 6px 12px;   /* top was 12px; raise the first number to move everything lower */
 }
 
 .collage {
