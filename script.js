@@ -106,3 +106,12 @@ function burst(x, y) {
     setTimeout(() => piece.remove(), 1300);
   }
 }
+
+// ---------- Final page: random collage tilt, size and timing ----------
+document.querySelectorAll(".collage").forEach((row) => {
+  [...row.children].forEach((img, i) => {
+    img.style.setProperty("--i", i);                                          // pop-in order
+    img.style.setProperty("--r", (Math.random() * 20 - 10).toFixed(1) + "deg"); // tilt -10° to 10°
+    img.style.setProperty("--s", (0.85 + Math.random() * 0.35).toFixed(2));     // size 85%–120%
+  });
+});

@@ -653,25 +653,28 @@ h1, .cake, .photo {
 
 /* ---------- Final page: collage ---------- */
 .final {
-  justify-content: space-evenly;
-  padding: 12px 6px;
+  --photo-h: 14svh;                    /* base photo size: lower as you add more photos */
 }
 
 .collage {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 2px;
+  align-items: center;
+  gap: 0;
 }
 
 .collage img {
-  width: 23%;                          /* 4 per row */
-  height: 15svh;                       /* raise for bigger photos */
+  width: calc(24% * var(--s, 1));
+  height: calc(var(--photo-h) * var(--s, 1));
+  margin: -8px -6px;                   /* overlap for a messy collage look */
   object-fit: contain;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
   transform: rotate(var(--r));
   opacity: 0;
 }
+
+.collage.bottom { --offset: 1s; }      /* bottom row starts after the top */
 
 /* scrapbook tilts */
 .collage img:nth-child(4n+1) { --r: -6deg; }
