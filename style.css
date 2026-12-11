@@ -653,8 +653,9 @@ h1, .cake, .photo {
 
 /* ---------- Final page: collage ---------- */
 .final {
+  --photo-h: 10.5svh;                  /* was 14svh */
   justify-content: space-evenly;
-  padding: 40px 6px 12px;   /* top was 12px; raise the first number to move everything lower */
+  padding: 20px 6px 8px;               /* was 40px on top */
 }
 
 .collage {
@@ -666,7 +667,7 @@ h1, .cake, .photo {
 }
 
 .collage img {
-  width: calc(24% * var(--s, 1));
+  width: calc(21% * var(--s, 1));      /* was 24% */  
   height: calc(var(--photo-h) * var(--s, 1));
   margin: -8px -6px;                   /* overlap for a messy collage look */
   object-fit: contain;
@@ -710,7 +711,7 @@ h1, .cake, .photo {
 
 .final-text h2 {
   font-family: "Kaushan Script", cursive;
-  font-size: clamp(2.4rem, 11vw, 4rem);
+  font-size: clamp(2rem, 9vw, 3.2rem); /* was clamp(2.4rem, 11vw, 4rem) */  
   margin: 0;
   color: #2d3a2e;
   -webkit-text-stroke: 1.5px #2d3a2e;
