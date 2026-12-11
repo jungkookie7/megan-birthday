@@ -744,3 +744,16 @@ h1, .cake, .photo {
     animation: none !important;
   }
 }
+
+/* Page 7: slightly bigger text */
+.page7 p {
+  font-size: clamp(0.7rem, 2.8vw, 0.88rem);   /* other pages: 0.82rem max */
+}
+
+.page7 p.greeting {
+  font-size: 1rem;                             /* other pages: 0.95rem */
+}
+
+.page7 p.signature {
+  font-size: 0.9rem;                           /* other pages: 0.85rem */
+}
