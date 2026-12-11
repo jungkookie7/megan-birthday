@@ -745,15 +745,48 @@ h1, .cake, .photo {
   }
 }
 
-/* Page 7: slightly bigger text */
+/* Page 7: bigger text, a little less than pages 4 and 6 */
 .page7 p {
-  font-size: clamp(0.7rem, 2.8vw, 0.88rem);   /* other pages: 0.82rem max */
+  font-size: clamp(0.72rem, 2.9vw, 0.9rem);   /* pages 4 & 6: 0.95rem */
 }
 
 .page7 p.greeting {
-  font-size: 1rem;                             /* other pages: 0.95rem */
+  font-size: 1.05rem;                          /* pages 4 & 6: 1.1rem */
 }
 
 .page7 p.signature {
-  font-size: 0.9rem;                           /* other pages: 0.85rem */
+  font-size: 0.95rem;                          /* pages 4 & 6: 1rem */
+}
+
+/* Page 4: bigger text */
+.page4-text p {
+  font-size: clamp(0.75rem, 3vw, 0.95rem);   /* other pages: 0.82rem max */
+}
+
+.page4-text p.greeting {
+  font-size: 1.1rem;                          /* other pages: 0.95rem */
+}
+
+.page4-text p.signature {
+  font-size: 1rem;                            /* other pages: 0.85rem */
+}
+
+
+
+/* Page 6: bigger text */
+.page6-text p {
+  font-size: clamp(0.75rem, 3vw, 0.95rem);
+}
+
+.page6-text p.greeting {
+  font-size: 1.1rem;
+}
+
+.page6-text p.signature {
+  font-size: 1rem;
+}
+
+/* Page 9: right photo (9.2) in front */
+.page9 .photo-row.page4 .side-photo:last-child {
+  z-index: 2;
 }
