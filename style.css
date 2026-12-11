@@ -759,16 +759,17 @@ h1, .cake, .photo {
 }
 
 /* Page 4: bigger text */
+/* Page 4: bigger text */
 .page4-text p {
-  font-size: clamp(0.75rem, 3vw, 0.95rem);   /* other pages: 0.82rem max */
+  font-size: clamp(0.85rem, 3.4vw, 1.05rem);   /* was 0.95rem max */
 }
 
 .page4-text p.greeting {
-  font-size: 1.1rem;                          /* other pages: 0.95rem */
+  font-size: 1.25rem;                           /* was 1.1rem */
 }
 
 .page4-text p.signature {
-  font-size: 1rem;                            /* other pages: 0.85rem */
+  font-size: 1.1rem;                            /* was 1rem */
 }
 
 
