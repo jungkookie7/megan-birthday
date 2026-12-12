@@ -1,6 +1,6 @@
-// ---------- Falling confetti ----------
+// Confetti
 const colors = ["#ff4d6d", "#ffd60a", "#4cc9f0", "#80ed99", "#c77dff", "#ff9f1c"];
-const count = 100; // more = denser confetti
+const count = 100;
 
 for (let i = 0; i < count; i++) {
   const piece = document.createElement("div");
@@ -9,13 +9,12 @@ for (let i = 0; i < count; i++) {
   piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
   piece.style.width = 6 + Math.random() * 6 + "px";
   piece.style.height = 10 + Math.random() * 8 + "px";
-  piece.style.animationDuration = 4 + Math.random() * 5 + "s";   // fall speed
-  piece.style.animationDelay = -Math.random() * 9 + "s";         // starts mid-fall so the screen is already full
+  piece.style.animationDuration = 4 + Math.random() * 5 + "s";
+  piece.style.animationDelay = -Math.random() * 9 + "s";
   piece.style.setProperty("--drift", (Math.random() * 200 - 100) + "px");
   document.body.appendChild(piece);
 }
 
-// ---------- Page dots + page effects ----------
 const scroller = document.querySelector(".scroller");
 const pages = [...document.querySelectorAll(".page")];
 
@@ -31,7 +30,6 @@ pages.forEach((page, i) => {
 document.body.appendChild(dotsWrap);
 const dots = [...dotsWrap.children];
 
-// Starts a page's effects when you swipe to it, and resets them when you leave
 const pageObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     const onScreen = entry.intersectionRatio >= 0.6;
@@ -45,7 +43,6 @@ const pageObserver = new IntersectionObserver((entries) => {
 
 pages.forEach((page) => pageObserver.observe(page));
 
-// ---------- Tap to open + music ----------
 const cover = document.getElementById("cover");
 const music = document.getElementById("music");
 const muteBtn = document.getElementById("mute");
@@ -54,10 +51,9 @@ cover.addEventListener("click", () => {
   cover.classList.add("opened");
   setTimeout(() => cover.remove(), 900);
 
-  music.play().catch(() => {});   // iPhones only allow music after a tap
+  music.play().catch(() => {});
   muteBtn.hidden = false;
 
-  // replay Page 1's effects now that the cover is gone
   const first = pages[0];
   first.classList.remove("visible");
   void first.offsetWidth;
@@ -69,10 +65,10 @@ muteBtn.addEventListener("click", () => {
   muteBtn.textContent = music.muted ? "🔇" : "🔊";
 });
 
-// ---------- Blow out the candles ----------
+// Candle
 const cake = document.querySelector(".cake");
 const cakeWrap = document.querySelector(".cake-wrap");
-const CAKE_OUT_IMAGE = "";   // optional: e.g. "images/cake-out.png" for a no-candles version
+const CAKE_OUT_IMAGE = "";
 let blownOut = false;
 
 cake.addEventListener("click", () => {
@@ -107,11 +103,11 @@ function burst(x, y) {
   }
 }
 
-// ---------- Final page: random collage tilt, size and timing ----------
+// Collage
 document.querySelectorAll(".collage").forEach((row) => {
   [...row.children].forEach((img, i) => {
-    img.style.setProperty("--i", i);                                          // pop-in order
-    img.style.setProperty("--r", (Math.random() * 20 - 10).toFixed(1) + "deg"); // tilt -10° to 10°
-    img.style.setProperty("--s", (0.85 + Math.random() * 0.35).toFixed(2));     // size 85%–120%
+    img.style.setProperty("--i", i);
+    img.style.setProperty("--r", (Math.random() * 20 - 10).toFixed(1) + "deg");
+    img.style.setProperty("--s", (0.85 + Math.random() * 0.35).toFixed(2));
   });
 });
