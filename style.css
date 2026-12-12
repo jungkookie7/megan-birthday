@@ -792,15 +792,18 @@ h1, .cake, .photo {
   z-index: 2;
 }
 
-/* Page 8: bigger text */
-.page8-text p {
-  font-size: clamp(0.75rem, 3vw, 0.95rem);   /* other pages: 0.82rem max */
+/* Pages 8 and 9: bigger text */
+.page8-text p,
+.page9 p {
+  font-size: clamp(0.8rem, 3.2vw, 1rem);   /* was 0.95rem max */
 }
 
-.page8-text p.greeting {
-  font-size: 1.1rem;                          /* other pages: 0.95rem */
+.page8-text p.greeting,
+.page9 p.greeting {
+  font-size: 1.18rem;                       /* was 1.1rem */
 }
 
-.page8-text p.signature {
-  font-size: 1rem;                            /* other pages: 0.85rem */
+.page8-text p.signature,
+.page9 p.signature {
+  font-size: 1.05rem;                       /* was 1rem */
 }
