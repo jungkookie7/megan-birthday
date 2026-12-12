@@ -791,3 +791,16 @@ h1, .cake, .photo {
 .page9 .photo-row.page4 .side-photo:last-child {
   z-index: 2;
 }
+
+/* Page 8: bigger text */
+.page8-text p {
+  font-size: clamp(0.75rem, 3vw, 0.95rem);   /* other pages: 0.82rem max */
+}
+
+.page8-text p.greeting {
+  font-size: 1.1rem;                          /* other pages: 0.95rem */
+}
+
+.page8-text p.signature {
+  font-size: 1rem;                            /* other pages: 0.85rem */
+}
